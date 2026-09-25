@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff9e8">
+    <title>Voz de campeón | Juego de inglés</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Voz de campeón, inicio">
+            <span class="brand-mark" aria-hidden="true">V</span>
+            <span>voz de campeón</span>
+        </a>
+        <span class="top-note"><span class="sound-dot" aria-hidden="true"></span> ¡A jugar y aprender!</span>
+    </header>
+
+    <main class="game-shell">
+        <div class="sunburst" aria-hidden="true">✳</div>
+        <section class="welcome view" id="welcome-view" aria-labelledby="welcome-title">
+            <div class="welcome-copy">
+                <p class="eyebrow">TU VOZ, TU SUPERPODER</p>
+                <h1 id="welcome-title">¡Habla y<br><span>despega!</span></h1>
+                <p class="intro">Escucha una palabra, dilo en inglés y suma una estrella.</p>
+                <button class="button button-start" id="start-button" type="button">
+                    <span aria-hidden="true">▶</span> ¡Empezar!
+                </button>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+                <div class="speech-bubble">Hello!</div>
+                <div class="planet"><span class="planet-ring"></span><span class="planet-face">☺</span></div>
+                <span class="spark spark-one">✦</span><span class="spark spark-two">✦</span>
+                <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+            </div>
+        </section>
+
+        <section class="levels view" id="levels-view" aria-labelledby="levels-title" hidden>
+            <p class="eyebrow">ESCOGE TU AVENTURA</p>
+            <h1 id="levels-title">¿Qué nivel jugamos?</h1>
+            <p class="intro">¡Todos los niveles son para aprender!</p>
+            <div class="level-list" role="group" aria-label="Nivel de dificultad">
+                <button class="level-button level-easy" type="button" data-level="facil">
+                    <span class="level-icon" aria-hidden="true">🌱</span><span class="level-name">Fácil</span><span class="level-hint">Palabras cortitas</span>
+                </button>
+                <button class="level-button level-medium" type="button" data-level="medio">
+                    <span class="level-icon" aria-hidden="true">🚀</span><span class="level-name">Medio</span><span class="level-hint">¡Vamos subiendo!</span>
+                </button>
+                <button class="level-button level-hard" type="button" data-level="dificil">
+                    <span class="level-icon" aria-hidden="true">⭐</span><span class="level-name">Difícil</span><span class="level-hint">Reto de campeones</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="round view" id="round-view" aria-labelledby="round-title" hidden>
+            <div class="round-topline">
+                <button class="text-button" id="change-level" type="button">← Cambiar nivel</button>
+                <span class="level-chip" id="level-chip"></span>
+            </div>
+            <p class="eyebrow">DI ESTA PALABRA EN INGLÉS</p>
+            <h1 class="word" id="round-title">manzana</h1>
+            <p class="round-instruction" id="round-status" aria-live="polite">Prepara tu voz...</p>
+            <div class="countdown" id="countdown" aria-live="assertive">3</div>
+            <div class="result" id="result" aria-live="polite" hidden></div>
+            <div class="round-actions" id="round-actions" hidden>
+                <button class="button button-start" id="play-again" type="button">Otra palabra</button>
+                <button class="text-button" id="back-to-levels" type="button">Elegir otro nivel</button>
+            </div>
+        </section>
+        <p class="page-error" id="page-error" role="alert" hidden></p>
+    </main>
+    <footer>Hecho para aprender jugando <span aria-hidden="true">✦</span></footer>
+    <script src="/static/js/game.js" defer></script>
+</body>
+</html>
