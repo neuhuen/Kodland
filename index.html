@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mi Progreso</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:#edf2f6;
+background-image:
+radial-gradient(#dbe6ef 1px, transparent 1px);
+background-size:16px 16px;
+
+padding:20px;
+
+}
+
+.container{
+
+max-width:1200px;
+
+margin:auto;
+
+background:white;
+
+border-radius:20px;
+
+padding:35px;
+
+box-shadow:0 8px 30px rgba(0,0,0,.08);
+
+}
+
+h1{
+
+color:#1477ff;
+
+font-size:36px;
+
+font-weight:600;
+
+margin-bottom:30px;
+
+}
+
+.top{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:40px;
+
+}
+
+.change{
+
+color:#1477ff;
+
+cursor:pointer;
+
+font-size:18px;
+
+}
+
+.main{
+
+display:grid;
+
+grid-template-columns:420px 1fr;
+
+gap:40px;
+
+}
+
+.left{
+
+display:flex;
+
+flex-direction:column;
+
+gap:35px;
+
+}
+
+.right{
+
+display:flex;
+
+flex-direction:column;
+
+}
+
+.progress-bar{
+
+position:relative;
+
+display:flex;
+
+justify-content:space-between;
+align-items:center;
+
+width:100%;
+min-width:900px;   /* Hace la barra mucho más ancha */
+
+margin-bottom:40px;
+padding:0 20px;
+
+flex:1;
+
+}
+
+.progress-bar::before{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+right:0;
+
+top:18px;
+
+height:6px;
+
+background:#ddd;
+
+border-radius:10px;
+
+z-index:0;
+
+}
+
+.progress{
+
+position:absolute;
+
+left:0;
+
+top:18px;
+
+height:6px;
+
+width:86%;
+
+background:#ff6600;
+
+border-radius:10px;
+
+z-index:1;
+
+transition:.4s;
+
+}
+
+.level{
+
+position:relative;
+
+z-index:2;
+
+text-align:center;
+
+flex:1;
+
+}
+
+.level .circle{
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+background:white;
+
+border:4px solid #ddd;
+
+margin:auto;
+
+margin-bottom:10px;
+
+}
+
+.level.done .circle{
+
+background:#ff6600;
+
+border-color:#ff6600;
+
+}
+
+.level.active .circle{
+
+background:#1477ff;
+
+border-color:#1477ff;
+
+}
+
+.level span{
+
+font-size:14px;
+
+color:#999;
+
+}
+
+.level.active span{
+
+font-weight:700;
+
+color:black;
+
+}
+
+.percent{
+
+position:absolute;
+
+left:84%;
+
+top:-42px;
+
+background:#1477ff;
+
+color:white;
+
+padding:8px 14px;
+
+border-radius:8px;
+
+font-weight:700;
+
+}
+
+.percent::after{
+
+content:"";
+
+position:absolute;
+
+bottom:-8px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+border-left:8px solid transparent;
+
+border-right:8px solid transparent;
+
+border-top:8px solid #1477ff;
+
+}
+
+.card{
+
+display:flex;
+
+gap:20px;
+
+padding-bottom:30px;
+
+border-bottom:1px solid #ececec;
+
+}
+
+.circle-progress{
+
+width:120px;
+height:120px;
+border-radius:50%;
+
+background:conic-gradient(var(--color) 360deg,#ddd 0deg);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+position:relative;
+
+}
+
+.circle-progress::after{
+
+content:"";
+
+position:absolute;
+
+width:100px;
+height:100px;
+
+background:white;
+
+border-radius:50%;
+
+z-index:0;
+
+}
+
+.number,
+.subtitle{
+
+position:relative;
+z-index:1;
+
+}
+
+.circle-progress::before{
+
+content:"";
+
+position:absolute;
+
+top:-4px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+width:8px;
+
+height:8px;
+
+border-radius:50%;
+
+background:var(--color);
+
+}
+
+.number{
+
+font-size:54px;
+
+font-weight:700;
+
+color:var(--color);
+
+line-height:1;
+
+}
+
+.subtitle{
+
+font-size:14px;
+
+color:#555;
+
+}
+
+.info{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+}
+
+.info h2{
+
+font-size:32px;
+
+margin-bottom:10px;
+
+}
+
+.info p{
+
+font-size:20px;
+
+color:#666;
+
+margin-bottom:12px;
+
+}
+
+.info a{
+
+color:#ff6600;
+
+font-style:italic;
+
+margin-bottom:5px;
+
+}
+
+.calendar{
+
+padding-left:20px;
+
+}
+
+.calendar-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+.calendar-header .month{
+
+font-size:30px;
+
+}
+
+.nav{
+
+display:flex;
+
+gap:15px;
+
+font-size:30px;
+
+cursor:pointer;
+
+}
+
+.days{
+
+display:grid;
+
+grid-template-columns:repeat(7,1fr);
+
+text-align:center;
+
+font-weight:700;
+
+margin-bottom:15px;
+
+}
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(7,1fr);
+
+gap:10px;
+
+}
+
+.day{
+
+width:52px;
+
+height:52px;
+
+margin:auto;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+border-radius:50%;
+
+cursor:pointer;
+
+transition:.2s;
+
+font-size:22px;
+
+}
+
+.day:hover{
+
+background:#eee;
+
+}
+
+.inactive{
+
+color:#bbb;
+
+}
+
+.today{
+
+border:2px solid red;
+
+}
+
+.completed{
+
+background:#9CCB3C;
+
+color:white;
+
+font-weight:700;
+
+}
+
+.legend{
+
+display:flex;
+
+gap:40px;
+
+margin-top:25px;
+
+font-size:18px;
+
+}
+
+.dot{
+
+width:18px;
+
+height:18px;
+
+border-radius:50%;
+
+display:inline-block;
+
+margin-right:10px;
+
+}
+
+.green{
+
+background:#9CCB3C;
+
+}
+
+.red{
+
+border:2px solid red;
+
+}
+
+.stats{
+
+margin-top:50px;
+
+background:#f7f7f7;
+
+padding:30px;
+
+border-radius:25px;
+
+}
+
+.stats h2{
+
+margin-bottom:30px;
+
+}
+
+.stats-grid{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+text-align:center;
+
+}
+
+.stat i{
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+margin:auto;
+
+font-size:30px;
+
+color:white;
+
+margin-bottom:15px;
+
+}
+
+.orange{
+
+background:#ff6b00;
+
+}
+
+.blue{
+
+background:#1477ff;
+
+}
+
+.stat .value{
+
+font-size:32px;
+
+font-weight:700;
+
+}
+
+.stat .label{
+
+font-size:18px;
+
+}
+
+@media(max-width:1000px){
+
+.main{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:30px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mi Progreso</h1>
+
+<div class="top">
+
+    <div class="progress-bar">
+
+        <div class="progress"></div>
+
+        <div class="percent">100%</div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 1</span>
+        </div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 2</span>
+        </div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 3</span>
+        </div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 4</span>
+        </div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 5</span>
+        </div>
+
+        <div class="level done">
+            <div class="circle"></div>
+            <span>Nivel 6</span>
+        </div>
+
+        <div class="level active">
+            <div class="circle"></div>
+            <span>Nivel 7</span>
+        </div>
+
+        <div class="level">
+            <div class="circle"></div>
+            <span>Nivel 8</span>
+        </div>
+
+    </div>
+
+    <div class="change">
+        Cambiar nivel »
+    </div>
+
+</div>
+
+<div class="main">
+
+<div class="left">
+
+<div class="card">
+
+<div class="circle-progress" style="--color:#1f87ff">
+
+<div class="number">12</div>
+
+<div class="subtitle">de 12</div>
+
+</div>
+
+<div class="info">
+
+<h2>Clases en Vivo</h2>
+
+<p>12 de 12 clases en vivo</p>
+
+<a href="#">Continuar módulo »</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="circle-progress" style="--color:#A7C93D">
+
+<div class="number">15</div>
+
+<div class="subtitle">de 15</div>
+
+</div>
+
+<div class="info">
+
+<h2>Unidades</h2>
+
+<p>15 de 15 unidades</p>
+
+<a href="#">Continuar módulo »</a>
+
+<a href="#">Índice de lecciones »</a>
+
+</div>
+
+</div>
+
+<div class="card" style="border:none; padding-bottom:0;">
+
+<div class="circle-progress" style="--color:#d93acb">
+
+<div class="number">7</div>
+
+<div class="subtitle">de 7h</div>
+
+</div>
+
+<div class="info">
+
+<h2>Práctica</h2>
+
+<p>7 de 7 horas</p>
+
+<a href="#">Continuar módulo »</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="calendar">
+
+<div class="calendar-header">
+
+<div class="nav">
+
+<i class="fa-solid fa-chevron-left"></i>
+
+<i class="fa-solid fa-chevron-right"></i>
+
+</div>
+
+<div class="month">
+JUL 2026
+</div>
+
+<div style="font-size:24px;">
+Todos los tipos
+<i class="fa-solid fa-angle-down"></i>
+</div>
+
+</div>
+
+<div class="days">
+
+<div>LU</div>
+<div>MA</div>
+<div>MI</div>
+<div>JU</div>
+<div>VI</div>
+<div>SA</div>
+<div>DO</div>
+
+</div>
+
+<div class="grid" id="calendarGrid">
+
+</div>
+
+<div class="legend">
+
+<div>
+<span class="dot green"></span>
+Actividad Registrada
+</div>
+
+<div>
+<span class="dot red"></span>
+Hoy
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const meses=[
+"Ene","Feb","Mar","Abr","May","Jun",
+"Jul","Ago","Sep","Oct","Nov","Dic"
+];
+
+const diasSemana=["LU","MA","MI","JU","VI","SA","DO"];
+
+let fecha=new Date();
+
+let mes=6;
+let año=2026;
+
+const grid=document.getElementById("calendarGrid");
+
+const titulo=document.querySelector(".month");
+
+function claveDia(y,m,d){
+    return `${y}-${m}-${d}`;
+}
+
+function obtenerMarcados(){
+
+    return JSON.parse(localStorage.getItem("diasMarcados")||"[]");
+
+}
+
+function guardarMarcados(lista){
+
+    localStorage.setItem("diasMarcados",JSON.stringify(lista));
+
+}
+
+function generarCalendario(){
+
+    grid.innerHTML="";
+
+    titulo.textContent=meses[mes].toUpperCase()+" "+año;
+
+    const primerDia=new Date(año,mes,1);
+
+    const ultimoDia=new Date(año,mes+1,0);
+
+    let inicio=primerDia.getDay();
+
+    inicio=(inicio+6)%7;
+
+    const diasMes=ultimoDia.getDate();
+
+    const diasMesAnterior=new Date(año,mes,0).getDate();
+
+    const marcados=obtenerMarcados();
+
+    for(let i=inicio-1;i>=0;i--){
+
+        let div=document.createElement("div");
+
+        div.className="day inactive";
+
+        div.textContent=diasMesAnterior-i;
+
+        grid.appendChild(div);
+
+    }
+
+    for(let d=1;d<=diasMes;d++){
+
+        let div=document.createElement("div");
+
+        div.className="day";
+
+        div.textContent=d;
+
+        const hoy=new Date();
+
+        if(
+            hoy.getDate()==d &&
+            hoy.getMonth()==mes &&
+            hoy.getFullYear()==año
+        ){
+            div.classList.add("today");
+        }
+
+        if(marcados.includes(claveDia(año,mes,d))){
+            div.classList.add("completed");
+        }
+
+        div.onclick=()=>{
+
+            let lista=obtenerMarcados();
+
+            const clave=claveDia(año,mes,d);
+
+            if(lista.includes(clave)){
+
+                lista=lista.filter(x=>x!==clave);
+
+                div.classList.remove("completed");
+
+            }else{
+
+                lista.push(clave);
+
+                div.classList.add("completed");
+
+            }
+
+            guardarMarcados(lista);
+
+        };
+
+        grid.appendChild(div);
+
+    }
+
+    while(grid.children.length<42){
+
+        let div=document.createElement("div");
+
+        div.className="day inactive";
+
+        div.textContent=grid.children.length-(inicio+diasMes)+1;
+
+        grid.appendChild(div);
+
+    }
+
+}
+
+document.querySelector(".fa-chevron-left").onclick=()=>{
+
+    mes--;
+
+    if(mes<0){
+
+        mes=11;
+
+        año--;
+
+    }
+
+    generarCalendario();
+
+};
+
+document.querySelector(".fa-chevron-right").onclick=()=>{
+
+    mes++;
+
+    if(mes>11){
+
+        mes=0;
+
+        año++;
+
+    }
+
+    generarCalendario();
+
+};
+
+generarCalendario();
+
+</script>

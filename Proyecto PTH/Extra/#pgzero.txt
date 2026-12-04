@@ -1,0 +1,229 @@
+#pgzero
+import random
+import time
+
+WIDTH = 1070
+HEIGHT = 600
+
+TITLE = "Alien Sweep"
+FPS = 30
+
+#--------------------------------------PLAYER--------------------------------------
+ship = Actor("player", (535, 300))
+
+#--------------------------------------BACKGROUND--------------------------------------
+background = Actor("LVL1", size=(WIDTH,HEIGHT))
+background2 = Actor("LVL2", size=(WIDTH,HEIGHT))
+background3 = Actor("LVL3", size=(WIDTH,HEIGHT))
+boss = Actor("enemy1", (535,0), size=(870, 100))
+
+carga_boss = Actor("laserRedShot", (535,80), size=(400,70))
+advertencia = Actor("advertencia", (535,280), size=(200,70))
+carga_boss.angle=90
+fail = Actor("fail", size=(WIDTH,HEIGHT))
+win = Actor("win", size=(WIDTH,HEIGHT))
+
+play = Actor("play" , (535, 300), size=(200,100))
+title = Actor("titulo",(535,50))
+carga = Actor("carga",(535,300), size=(1070,600))
+
+#--------------------------------------ENEMIGOS / BALAS--------------------------------------
+
+def set_level(level):
+    global mode, enemigos, balas, boss, bala_boss
+
+    mode = level
+    balas = []
+    enemigos = []
+    
+    if level == "LVL1":
+        for i in range(10):
+            x = random.randint(20, 1050)
+            y = random.randint(-500, -50)
+            enemy = Actor("enemy1", (x, y))
+            enemy.vida = 1
+            enemigos.append(enemy)
+
+    elif level == "LVL2":
+        for i in range(10):
+            x = random.randint(20, 1050)
+            y = random.randint(-500, -50)
+            enemy = Actor("enemy1", (x, y))
+            enemy.vida = 1
+            enemigos.append(enemy)
+        for i in range(5):
+            x = random.randint(20, 1050)
+            y = random.randint(-500, -50)
+            enemy2 = Actor("enemy22", (x, y))
+            enemy2.vida = 3
+            enemigos.append(enemy2)
+
+    elif level == "LVL3":
+        
+        for i in range(7):
+            x = random.randint(20, 1050)
+            y = random.randint(-500, -50)
+            enemy2 = Actor("enemy22", (x, y))
+            enemy2.vida = 3
+            enemigos.append(enemy2) 
+        bala_boss = Actor("laserRed", center=(535,350), size=(200,600))
+        boss = Actor("enemy1", (535,0), size=(870, 100))
+        boss.vida = 100
+        
+        
+        
+
+set_level("LVL3")
+
+
+#----------------------------------------DRAW---------------------------------
+def draw():
+    if mode=="menu":
+        background.draw()
+        play.draw()
+        title.draw()
+
+    if mode=="LVL1":
+        background.draw()
+        ship.draw()
+        for bala in balas:
+            bala.draw()
+        for enemigo in enemigos:
+            enemigo.draw()
+
+    if mode=="LVL2":
+        background2.draw()
+        ship.draw()
+        for bala in balas:
+            bala.draw()
+        for enemigo in enemigos:
+            enemigo.draw()
+
+    if mode=="LVL3":
+        background3.draw()
+        ship.draw()
+        boss.draw()
+        screen.draw.text(boss.vida, topleft=(10, 10), fontsize= 40)
+        for bala in balas:
+            bala.draw()
+        for enemigo in enemigos:
+            enemigo.draw()
+        if boss.vida <= 55 and boss.vida >= 45:
+            carga_boss.draw()
+            advertencia.draw()
+            
+        elif boss.vida <= 45 and boss.vida >= 40:
+            bala_boss.draw()
+            
+        elif boss.vida <= 0:
+            mode == "win"
+            
+
+    if mode=="fail":
+        fail.draw()
+        screen.draw.text("Presiona TAB para reiniciar", topleft=(10, 10), fontsize= 40)
+        
+    if mode == "win":
+        win.draw()
+        
+
+#----------------------------------------MOUSE---------------------------------
+def on_mouse_move(pos):
+    ship.pos = pos
+
+def on_mouse_down(button, pos):
+    global mode, enemigos, balas
+    if mode == "menu" and play.collidepoint(pos):
+        set_level("LVL1")
+
+    if mode in ("LVL1","LVL2","LVL3") and button == mouse.LEFT:
+        bala = Actor("laserGreen", pos=ship.pos)
+        balas.append(bala)
+
+#----------------------------------------KEYS---------------------------------
+def on_key_down(key):
+    global mode
+    if mode in ("LVL1", "LVL2", "LVL3", "fail"):
+        if key == keys.TAB:
+            mode = "menu"
+
+#----------------------------------------UPDATE---------------------------------
+def update(dt):
+    global mode, enemigos, balas, boss, bala_boss
+    
+    if mode in ("LVL1","LVL2","LVL3"):
+
+        # --- mover enemigos ---
+        for enemigo in enemigos:
+            enemigo.y += random.randint(3,5)
+                    
+            if enemigo.y > 650:
+                mode = "fail"
+                return
+        # --- mover balas ---
+        for bala in balas[:]:
+            bala.y -= 5
+            if bala.y < 0:
+                balas.remove(bala)
+
+        # --- colision ship vs enemigos ---
+        if ship.collidelist(enemigos) != -1:
+            mode = "fail"
+            return
+        if  mode == "LVL3" and boss.vida == 50 and ship.colliderect(bala_boss):
+            mode = "fail"
+            print("choca")
+            return
+        if ship.colliderect(boss):
+            mode = "fail"
+            return
+
+        # --- colision balas vs enemigos ---
+        for bala in balas[:]:
+            enemy_index = bala.collidelist(enemigos)
+            if enemy_index != -1:
+                enemy=enemigos[enemy_index]
+                enemy.vida -= 1
+                balas.remove(bala)
+                if enemy.vida == 0:
+                    enemigos.pop(enemy_index)
+                break
+            
+            if mode == "LVL3" and bala.colliderect(boss):
+                print("-1 de vida")
+                boss.vida -=1
+                balas.remove(bala)
+                if boss.vida <= 0:
+                    mode = "win"
+                break
+
+    if mode == "LVL1" and len(enemigos) == 0:
+        set_level("LVL2")
+    elif mode == "LVL2" and len(enemigos) == 0:
+        set_level("LVL3")
+            
+    if boss.vida <= 70 and len(enemigos) == 0:
+            for i in range(5):
+                x = random.randint(20, 1050)
+                y = random.randint(-500, -50)
+                enemy2 = Actor("enemy22", (x, y))
+                enemy2.vida = 3
+                enemigos.append(enemy2)
+        
+    if boss.vida <= 35 and len(enemigos) == 0:
+        for i in range(10):
+            x = random.randint(20, 1050)
+            y = random.randint(-200, -50)
+            enemy2 = Actor("enemy22", (x, y))
+            enemy2.vida = 3
+            enemigos.append(enemy2)
+  
+            
+            
+            
+            
+            
+            
+            
+            
+

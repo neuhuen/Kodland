@@ -1,0 +1,115 @@
+﻿Anti contamineitor-3000
+
+Este bot va a ayudar a la gente a reciclar de una forma más productiva, dando ideas e instrucciones paso a paso sobre cómo hacer manualidades con cosas que usualmente veríamos como basura
+
+
+
+  
+
+-
+
+
+
+
+
+
+                                    COMANDOS
+
+
+
+
+
+* Si escribes en el chat “$cartón”, te va a dar ideas para hacer cosas con cartón.
+
+* Si escribes en el chat “$plástico”, el bot te va a dar ideas para hacer cosas con plástico
+
+
+   * Si escribes “$papel”, el bot te va a dar ideas para hacer cosas con papel
+   * Si escribes en el chat “$tapas”, el bot te va a dar ideas para hacer cosas con tapitas de plástico
+   *    * Si escribes en el chat “$latas”, el bot te va a dar ideas para hacer cosas con latas de metal
+
+
+
+
+
+
+
+
+
+
+
+
+(Texto para ponerle al bot, despues lo borro. Es para que lo puedas copiar y pegar)
+
+CARTÓN: organizador de escritorio; Materiales: Caja de cartón (tipo zapatillas o alimentos), Tijera o cutter, Pegamento o cinta, Papel para decorar (opcional). 
+Instrucciones
+   1. Elegí una caja resistente.
+   2. Cortá divisiones internas según lo que quieras ordenar (lápices, papeles, etc.).
+   3. Pegá las divisiones dentro de la caja para fijarlas.
+   4. Reforzá bordes con cinta si es necesario.
+   5. Decorá el exterior si querés hacerlo más prolijo.
+
+
+
+
+PAPEL
+máscaras de personajes
+Materiales
+Papel o cartón fino
+Tijera
+Marcadores o pintura
+Elástico o hilo
+Instrucciones
+   1. Dibujá la forma de una cara en el papel.
+   2. Recortá la máscara.
+   3. Hacé agujeros para los ojos.
+   4. Decorá con colores o dibujos.
+   5. Colocá elástico para sostenerla en la cabeza.
+
+
+
+
+
+
+PLÁSTICO
+maceta con botella
+Materiales
+Botella plástica
+Tijera
+Tierra y planta
+Pintura (opcional)
+Instrucciones
+      1. Cortá la botella a la mitad.
+      2. Usá la parte inferior como maceta.
+      3. Hacé agujeros pequeños en la base para drenaje.
+      4. Llená con tierra y plantá una semilla o planta.
+      5. Decorá si querés.
+
+
+TAPITAS
+juego de memoria
+Materiales
+Tapitas iguales
+Papel o cartulina
+Pegamento
+Instrucciones
+      1. Cortá círculos pequeños de papel.
+      2. Dibujá pares de símbolos iguales.
+      3. Pegá uno en cada tapita.
+      4. Mezclá todas las tapitas boca abajo.
+      5. Jugá encontrando pares iguales.
+
+
+
+
+LATAS
+portalápices
+Materiales
+Lata vacía limpia
+Pintura o papel decorativo
+Pegamento
+Instrucciones
+      1. Limpiá bien la lata y secala.
+      2. Cubrí bordes cortantes con cinta o papel.
+      3. Decorá el exterior.
+      4. Usalo para guardar lápices o herramientas.
